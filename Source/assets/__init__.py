@@ -6,7 +6,7 @@ import os
 # Internal or local application imports
 import game_config
 import util.const
-from . import material, queue, returns, serialisers, default_grabber, thumbnail
+from . import queue, returns, serialisers, default_grabber
 
 
 @dataclasses.dataclass
@@ -137,6 +137,7 @@ class asseter:
         return self._load_online_asset(asset_id)
 
     def _load_asset_str(self, asset_id: str) -> bytes | None:
+        from . import material, thumbnail
         if material.check(asset_id):
             return material.load_asset(asset_id)
         if thumbnail.check(asset_id):
