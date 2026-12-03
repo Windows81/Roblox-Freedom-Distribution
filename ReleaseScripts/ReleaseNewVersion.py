@@ -16,7 +16,7 @@ os.chdir(curr_dir)
 
 
 def get_time() -> datetime:
-    conn = http.client.HTTPSConnection("1.1.1.1")
+    conn = http.client.HTTPSConnection("google.com")
     conn.request("GET", "/")
     response = conn.getresponse()
     date_str = response.getheader('Date')

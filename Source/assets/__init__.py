@@ -4,7 +4,6 @@ import shutil
 import os
 
 # Internal or local application imports
-import game_config
 import util.const
 from . import queue, returns, serialisers, default_grabber
 
@@ -27,8 +26,14 @@ class asset_redirect:
 
 
 class asseter:
-    def __init__(self, config: game_config.obj_type) -> None:
+    def __init__(self, config) -> None:
         super().__init__()
+
+        # BasedPyright is very helpful for typechecking that `config` can be shown to resolve as a `game_config.obj_type`.
+        # In Python 3.12, not using this typecheck hack caused https://github.com/Windows81/Roblox-Freedom-Distribution/issues/221.
+        import game_config
+        assert isinstance(config, game_config.obj_type)
+
         self.game_config = config
         self.dir_path = config.game_setup.asset_cache.dir_path
         self.queuer = queue.queuer()

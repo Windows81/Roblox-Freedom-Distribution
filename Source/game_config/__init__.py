@@ -1,5 +1,3 @@
-# pyright: reportImportCycles=false
-
 import functools
 import json
 import os.path
